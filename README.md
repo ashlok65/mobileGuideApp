@@ -9,12 +9,52 @@ SecureGurd is a privacy-friendly, powerful network capture and monitoring tool d
 * **Traffic Inspection:** Inspect HTTP requests, responses, and raw data through built-in decoders.
 * **Privacy First:** SecureGurd is designed with privacy as the top priority. It operates locally and doesn't employ tracking, analytics, or phone-home features.
 
-## Setup
+## Installation
 
-SecureGurd simulates a local VPN to capture network traffic without requiring root privileges. 
+You can install the compiled APK directly on your Android device:
 
-1. Install SecureGurd on your device.
-2. Launch the app and follow the on-screen instructions.
-3. Accept the VPN prompt to start capturing traffic.
+1. Download the latest `SecureGurd.apk` from the repository.
+2. Transfer the APK to your Android device (or download it directly from your device's browser).
+3. Open a file manager on your device, navigate to the APK, and tap it to install. 
+   - *Note: You may need to enable "Install from Unknown Sources" in your Android settings.*
+4. Launch SecureGurd and follow the on-screen instructions.
+5. Accept the VPN prompt to start capturing traffic.
 
 *(Note: SecureGurd is not a proxy and does not send your data to external servers. The VPN interface is simply used to route traffic locally for inspection.)*
+
+## Development Setup
+
+To build and run the SecureGurd project locally from source, follow these steps:
+
+### Prerequisites
+- Android Studio (latest version recommended)
+- Android SDK and NDK installed
+- Git
+
+### Build Instructions
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/BishalDangol/ashlok-fyp.git
+   cd ashlok-fyp
+   ```
+
+2. Initialize submodules (Required for the C++ networking libraries):
+   ```bash
+   git submodule update --init --recursive
+   ```
+
+3. Open the project in Android Studio.
+4. Allow Gradle to sync and download all necessary dependencies.
+5. Ensure your `local.properties` file in the root directory points to your Android SDK (Android Studio usually handles this automatically):
+   ```properties
+   sdk.dir=/path/to/your/android/sdk
+   ```
+
+6. Build and run the project using the **Run 'app'** button in Android Studio, or via the command line:
+   ```bash
+   # On Windows
+   .\gradlew assembleDebug
+
+   # On macOS/Linux
+   ./gradlew assembleDebug
+   ```
