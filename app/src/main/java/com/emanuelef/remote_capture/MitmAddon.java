@@ -43,7 +43,7 @@ import androidx.preference.PreferenceManager;
 
 import com.emanuelef.remote_capture.interfaces.MitmListener;
 import com.emanuelef.remote_capture.model.Prefs;
-import com.pcapdroid.mitm.MitmAPI;
+import com.SecureGurd.mitm.MitmAPI;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
@@ -51,7 +51,7 @@ import java.lang.ref.WeakReference;
 public class MitmAddon {
     public static final long PACKAGE_VERSION_CODE = 24;
     public static final String PACKAGE_VERSION_NAME = "2.2";
-    public static final String REPOSITORY = "https://github.com/emanuele-f/PCAPdroid-mitm";
+    public static final String REPOSITORY = "https://github.com/emanuele-f/SecureGurd-mitm";
     private static final String TAG = "MitmAddon";
     private final Context mContext;
     private final MitmListener mReceiver;
@@ -170,7 +170,7 @@ public class MitmAddon {
 
     public static String getGithubReleaseUrl(String version) {
         return REPOSITORY + "/releases/download/v" +
-                version + "/PCAPdroid-mitm_v" + version + "_" + Build.SUPPORTED_ABIS[0] + ".apk";
+                version + "/SecureGurd-mitm_v" + version + "_" + Build.SUPPORTED_ABIS[0] + ".apk";
     }
 
     // The mitm addon is only built for Android 7+ and the x86_64/arm64-v8a ABIs
@@ -354,7 +354,7 @@ public class MitmAddon {
         }
     }
 
-    // NOTE: doze could be disabled by PCAPdroid itself, however this is moved to the addon to avoid
+    // NOTE: doze could be disabled by SecureGurd itself, however this is moved to the addon to avoid
     // any issues with the REQUEST_IGNORE_BATTERY_OPTIMIZATIONS Google Play policies
     public boolean disableDoze() {
         if(mService == null)

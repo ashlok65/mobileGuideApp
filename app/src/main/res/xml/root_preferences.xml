@@ -57,7 +57,7 @@
             app:title="@string/dnscrypt_how_to"
             app:iconSpaceReserved="false">
             <intent android:action="android.intent.action.VIEW"
-                android:data="https://emanuele-f.github.io/PCAPdroid/advanced_features#42-doh-support" />
+                android:data="https://emanuele-f.github.io/SecureGurd/advanced_features#42-doh-support" />
         </Preference>
 
         <Preference
@@ -158,7 +158,7 @@
             app:title="@string/dump_extensions_how_to"
             app:iconSpaceReserved="false">
             <intent android:action="android.intent.action.VIEW"
-                android:data="https://emanuele-f.github.io/PCAPdroid/advanced_features#45-pcapdroid-extensions" />
+                android:data="https://emanuele-f.github.io/SecureGurd/advanced_features#45-SecureGurd-extensions" />
         </Preference>
 
         <Preference
@@ -196,7 +196,7 @@
             app:title="@string/malware_detection_learn_more"
             app:iconSpaceReserved="false">
             <intent android:action="android.intent.action.VIEW"
-                android:data="https://emanuele-f.github.io/PCAPdroid/paid_features#51-malware-detection" />
+                android:data="https://emanuele-f.github.io/SecureGurd/paid_features#51-malware-detection" />
         </Preference>
     </PreferenceCategory>
 
@@ -234,7 +234,7 @@
             app:key="filename_prefix"
             app:title="@string/filename_prefix"
             app:summary="@string/filename_prefix_description"
-            app:defaultValue="PCAPdroid_"
+            app:defaultValue="SecureGurd_"
             app:iconSpaceReserved="false" />
 
         <Preference

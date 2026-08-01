@@ -36,7 +36,7 @@ import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.interfaces.AppsLoadListener;
 import com.emanuelef.remote_capture.model.AppDescriptor;
 import com.emanuelef.remote_capture.model.Prefs;
-import com.pcapdroid.mitm.MitmAPI;
+import com.SecureGurd.mitm.MitmAPI;
 
 import java.util.ArrayList;
 import java.util.List;

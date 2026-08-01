@@ -49,7 +49,7 @@ public class BootReceiver extends BroadcastReceiver {
             return;
 
         if(CaptureService.isServiceActive()) {
-            // this can happen, for example, if always-on VPN is enabled, which causes PCAPdroid
+            // this can happen, for example, if always-on VPN is enabled, which causes SecureGurd
             // to be started early
             Log.i(TAG, "Service already active, nothing to do");
             return;

@@ -24,7 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.collection.ArraySet;
 
 import com.emanuelef.remote_capture.CaptureService;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.fragments.EditListFragment;
 import com.emanuelef.remote_capture.model.MatchList.RuleType;
@@ -67,18 +67,18 @@ public class ListInfo {
     public @NonNull MatchList getList() {
         switch(mType) {
             case VISUALIZATION_MASK:
-                return PCAPdroid.getInstance().getVisualizationMask();
+                return SecureGurd.getInstance().getVisualizationMask();
             case MALWARE_WHITELIST:
-                return PCAPdroid.getInstance().getMalwareWhitelist();
+                return SecureGurd.getInstance().getMalwareWhitelist();
             case BLOCKLIST:
-                return PCAPdroid.getInstance().getBlocklist();
+                return SecureGurd.getInstance().getBlocklist();
             case FIREWALL_WHITELIST:
-                return PCAPdroid.getInstance().getFirewallWhitelist();
+                return SecureGurd.getInstance().getFirewallWhitelist();
             case DECRYPTION_LIST:
-                return PCAPdroid.getInstance().getDecryptionList();
+                return SecureGurd.getInstance().getDecryptionList();
             case APP_ALLOWLIST:
                 assert mAppPackage != null;
-                return PCAPdroid.getInstance().getBlocklist().getAppAllowlist(mAppPackage);
+                return SecureGurd.getInstance().getBlocklist().getAppAllowlist(mAppPackage);
         }
 
         assert false;
@@ -147,7 +147,7 @@ public class ListInfo {
         // The per-app allowlist has no preference of its own; it is persisted as part of the
         // owning blocklist.
         if(mType == Type.APP_ALLOWLIST)
-            PCAPdroid.getInstance().getBlocklist().save();
+            SecureGurd.getInstance().getBlocklist().save();
         else
             getList().save();
     }

@@ -48,7 +48,7 @@ import androidx.preference.PreferenceManager;
 import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.ConnectionsRegister;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.activities.ConnectionsActivity;
@@ -89,8 +89,8 @@ public class FirewallStatus extends Fragment implements MenuProvider {
         Context ctx = view.getContext();
 
         mPrefs = PreferenceManager.getDefaultSharedPreferences(ctx);
-        mBlocklist = PCAPdroid.getInstance().getBlocklist();
-        mWhitelist = PCAPdroid.getInstance().getFirewallWhitelist();
+        mBlocklist = SecureGurd.getInstance().getBlocklist();
+        mWhitelist = SecureGurd.getInstance().getFirewallWhitelist();
         mStatus = view.findViewById(R.id.status);
         mHandler = new Handler(Looper.getMainLooper());
         mStatusIcon = view.findViewById(R.id.status_icon);

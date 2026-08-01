@@ -44,7 +44,7 @@ import androidx.preference.PreferenceManager;
 import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.ConnectionsRegister;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.activities.AppDetailsActivity;
 import com.emanuelef.remote_capture.adapters.AppsStatsAdapter;
@@ -212,11 +212,11 @@ public class AppsFragment extends Fragment implements ConnectionsListener, MenuP
             return;
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
-        boolean isBlocked = PCAPdroid.getInstance().getBlocklist().matchesApp(stats.getUid());
+        boolean isBlocked = SecureGurd.getInstance().getBlocklist().matchesApp(stats.getUid());
         menu.findItem(R.id.block_app).setVisible(!isBlocked);
 
         if(Prefs.isFirewallWhitelistMode(prefs)) {
-            boolean isWhitelisted = PCAPdroid.getInstance().getFirewallWhitelist().matchesApp(stats.getUid());
+            boolean isWhitelisted = SecureGurd.getInstance().getFirewallWhitelist().matchesApp(stats.getUid());
             menu.findItem(R.id.add_to_fw_whitelist).setVisible(!isWhitelisted);
             menu.findItem(R.id.remove_from_fw_whitelist).setVisible(isWhitelisted);
         }
@@ -233,8 +233,8 @@ public class AppsFragment extends Fragment implements ConnectionsListener, MenuP
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
-        Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
-        MatchList whitelist = PCAPdroid.getInstance().getFirewallWhitelist();
+        Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
+        MatchList whitelist = SecureGurd.getInstance().getFirewallWhitelist();
         boolean whitelistChanged = false;
         AppStats app = mAdapter.getSelectedItem();
 

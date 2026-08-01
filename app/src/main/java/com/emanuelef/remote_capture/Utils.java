@@ -168,7 +168,7 @@ import javax.net.ssl.HttpsURLConnection;
 public class Utils {
     static final String TAG = "Utils";
     public static final String INTERACT_ACROSS_USERS = "android.permission.INTERACT_ACROSS_USERS";
-    public static final String PCAPDROID_WEBSITE = "https://pcapdroid.org";
+    public static final String SecureGurd_WEBSITE = "https://SecureGurd.org";
     public static final int PER_USER_RANGE = 100000;
     public static final int UID_UNKNOWN = -1;
     public static final int UID_NO_FILTER = -2;
@@ -795,7 +795,7 @@ public class Utils {
     // If a PCAP file was loaded by the user, uses that filename as base.
     // Otherwise, generates a unique filename based on date/time.
     public static String getExportFileName(Context context, String ext) {
-        String loadedBasename = PCAPdroid.getInstance().getLoadedPcapBasename();
+        String loadedBasename = SecureGurd.getInstance().getLoadedPcapBasename();
         if (loadedBasename != null)
             return loadedBasename + "." + ext;
         return getUniqueFileName(context, ext);
@@ -957,7 +957,7 @@ public class Utils {
         return false;
     }
 
-    // Get a URI to write a file into the downloads folder, into a folder named "PCAPdroid"
+    // Get a URI to write a file into the downloads folder, into a folder named "SecureGurd"
     // If the file exists, it's overwritten
     public static Uri getDownloadsUri(Context context, String fname) {
         ContentValues values = new ContentValues();
@@ -969,7 +969,7 @@ public class Utils {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // On Android Q+ cannot directly access the external dir. Must use RELATIVE_PATH instead.
             // Important: trailing "/" required for the selectQuery
-            String relPath = Environment.DIRECTORY_DOWNLOADS + "/PCAPdroid/";
+            String relPath = Environment.DIRECTORY_DOWNLOADS + "/SecureGurd/";
             selectQuery = MediaStore.MediaColumns.RELATIVE_PATH + "='" + relPath + "' AND " +
                 MediaStore.MediaColumns.DISPLAY_NAME + "='" + fname + "'";
             values.put(MediaStore.MediaColumns.RELATIVE_PATH, relPath);
@@ -983,7 +983,7 @@ public class Utils {
 
             // NOTE: context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) returns an app internal folder
             File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-            File folder = new File(downloadsDir + "/PCAPdroid");
+            File folder = new File(downloadsDir + "/SecureGurd");
             try {
                 folder.mkdirs();
             } catch (Exception ignored) {}
@@ -1293,7 +1293,7 @@ public class Utils {
             Signature[] signatures;
 
             if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                // NOTE: PCAPdroid does not use multiple signatures
+                // NOTE: SecureGurd does not use multiple signatures
                 PackageInfo pInfo = Utils.getPackageInfo(ctx.getPackageManager(), package_name, PackageManager.GET_SIGNING_CERTIFICATES);
                 signatures = (pInfo.signingInfo == null) ? null : pInfo.signingInfo.getSigningCertificateHistory();
             } else {
@@ -1490,7 +1490,7 @@ public class Utils {
         tv.setMovementMethod(LinkMovementMethod.getInstance());
     }
 
-    public static int getPCAPdroidUid(Context context) {
+    public static int getSecureGurdUid(Context context) {
         // NOTE: when called from a work profile, it correctly returns the work profile UID
         AppDescriptor app = AppsResolver.resolveInstalledApp(context.getPackageManager(), BuildConfig.APPLICATION_ID, 0);
         if(app != null)
@@ -1505,7 +1505,7 @@ public class Utils {
 
     @SuppressLint("DefaultLocale")
     public static boolean rootGrantPermission(Context context, String perm) {
-        return CaptureService.rootCmd("pm", String.format("grant --user %d %s %s", getUserId(getPCAPdroidUid(context)), BuildConfig.APPLICATION_ID, perm)) == 0;
+        return CaptureService.rootCmd("pm", String.format("grant --user %d %s %s", getUserId(getSecureGurdUid(context)), BuildConfig.APPLICATION_ID, perm)) == 0;
     }
 
     // Returns the available dalvik vm heap size for this app. Exceeding this size will result into
@@ -1565,7 +1565,7 @@ public class Utils {
 
             Log.w(TAG, "Important notification not sent because notifications are disabled: " + text);
 
-            // Try with toast (will only work if PCAPdroid is in the foreground)
+            // Try with toast (will only work if SecureGurd is in the foreground)
             Toast.makeText(context, text, Toast.LENGTH_SHORT).show();
         } else
             man.notify(id, notification);
@@ -1599,7 +1599,7 @@ public class Utils {
         boolean rooted = Utils.isRootAvailable();
 
         return "Build type: " + Utils.getVerifiedBuild(ctx).toString().toLowerCase() +
-                (!PCAPdroid.getInstance().isUsharkAvailable() ? " (withoutUshark)" : "") + "\n" +
+                (!SecureGurd.getInstance().isUsharkAvailable() ? " (withoutUshark)" : "") + "\n" +
                 "Build version: " + BuildConfig.VERSION_NAME + "\n" +
                 "Current date: " + dateFormat.format(new Date()) + "\n" +
                 "Device: " + getDeviceModel() + (rooted ? " (rooted)" : "") + "\n" +
@@ -1621,7 +1621,7 @@ public class Utils {
     }
 
     public static String getAppVersionString() {
-        return "PCAPdroid v" + BuildConfig.VERSION_NAME;
+        return "SecureGurd v" + BuildConfig.VERSION_NAME;
     }
 
     @SuppressWarnings({"unchecked", "deprecation"})

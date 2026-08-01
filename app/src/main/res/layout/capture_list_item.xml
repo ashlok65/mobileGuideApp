@@ -65,7 +65,7 @@
                 android:textColor="?android:attr/textColorPrimary"
                 android:singleLine="true"
                 android:ellipsize="end"
-                tools:text="PCAPdroid_30_Mar_14_22_05" />
+                tools:text="SecureGurd_30_Mar_14_22_05" />
 
             <TextView
                 android:id="@+id/capture_size"

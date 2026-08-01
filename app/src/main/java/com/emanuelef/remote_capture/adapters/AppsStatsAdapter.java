@@ -36,7 +36,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.emanuelef.remote_capture.AppIconLoader;
 import com.emanuelef.remote_capture.Billing;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.model.AppDescriptor;
@@ -125,8 +125,8 @@ public class AppsStatsAdapter extends RecyclerView.Adapter<AppsStatsAdapter.View
         mLayoutInflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         mUnknownIcon = ContextCompat.getDrawable(mContext, R.drawable.ic_image);
         mPrefs = PreferenceManager.getDefaultSharedPreferences(mContext);
-        mBlocklist = PCAPdroid.getInstance().getBlocklist();
-        mWhitelist = PCAPdroid.getInstance().getFirewallWhitelist();
+        mBlocklist = SecureGurd.getInstance().getBlocklist();
+        mWhitelist = SecureGurd.getInstance().getFirewallWhitelist();
         mListener = null;
         mStats = new ArrayList<>();
         mFirewallAvailable = Billing.newInstance(context).isFirewallVisible();

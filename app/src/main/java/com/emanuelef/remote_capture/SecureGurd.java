@@ -42,7 +42,7 @@ import java.util.Set;
 
 import cat.ereza.customactivityoncrash.config.CaocConfig;
 
-/* The PCAPdroid app class.
+/* The SecureGurd app class.
  * This class is instantiated before anything else, and its reference is stored in the mInstance.
  * Global state is stored into this class via singletons. Contrary to static singletons, this does
  * not require passing the localized Context to the singletons getters methods.
@@ -50,8 +50,8 @@ import cat.ereza.customactivityoncrash.config.CaocConfig;
  * IMPORTANT: do not override getResources() with mLocalizedContext, otherwise the Webview used for ads will crash!
  * https://stackoverflow.com/questions/56496714/android-webview-causing-runtimeexception-at-webviewdelegate-getpackageid
  */
-public class PCAPdroid extends Application {
-    private static final String TAG = "PCAPdroid";
+public class SecureGurd extends Application {
+    private static final String TAG = "SecureGurd";
     private MatchList mVisMask;
     private MatchList mMalwareWhitelist;
     private MatchList mFirewallWhitelist;
@@ -63,7 +63,7 @@ public class PCAPdroid extends Application {
     private boolean mIsDecryptingPcap = false;
     private boolean mIsUsharkAvailable = false;
     private String mLoadedPcapBasename = null;
-    private static WeakReference<PCAPdroid> mInstance;
+    private static WeakReference<SecureGurd> mInstance;
     protected static boolean isUnderTest = false;
 
     @Override
@@ -121,7 +121,7 @@ public class PCAPdroid extends Application {
         removeUninstalledAppsFromAppFilter();
     }
 
-    public static @NonNull PCAPdroid getInstance() {
+    public static @NonNull SecureGurd getInstance() {
         return mInstance.get();
     }
 
@@ -158,7 +158,7 @@ public class PCAPdroid extends Application {
     private void initFirewallWhitelist() {
         mFirewallWhitelist.addApp(0 /* root */);
         mFirewallWhitelist.addApp(1000 /* android */);
-        mFirewallWhitelist.addApp(getPackageName() /* PCAPdroid */);
+        mFirewallWhitelist.addApp(getPackageName() /* SecureGurd */);
 
         // see also https://github.com/microg/GmsCore/issues/1508#issuecomment-876269198
         mFirewallWhitelist.addApp("com.google.android.gms" /* Google Play Services */);

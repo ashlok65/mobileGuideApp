@@ -52,7 +52,7 @@
                 android:layout_weight="0.65"
                 android:textAlignment="viewStart"
                 android:textIsSelectable="true"
-                tools:text="PCAPdroid" />
+                tools:text="SecureGurd" />
         </TableRow>
 
         <TableRow

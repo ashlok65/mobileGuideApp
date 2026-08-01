@@ -53,7 +53,7 @@ import java.util.Map;
  * 3. The capture thread loads the blacklists in memory
  * 4. When the loading is complete, the Blacklists.onNativeLoaded method is called.
  *
- * NOTE: use via PCAPdroid.getInstance().getBlacklists()
+ * NOTE: use via SecureGurd.getInstance().getBlacklists()
  */
 public class Blacklists {
     public static final String PREF_BLACKLISTS_STATUS = "blacklists_status";

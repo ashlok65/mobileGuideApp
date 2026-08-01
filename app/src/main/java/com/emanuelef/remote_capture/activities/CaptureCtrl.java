@@ -49,7 +49,7 @@ import com.emanuelef.remote_capture.BuildConfig;
 import com.emanuelef.remote_capture.CaptureHelper;
 import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.PersistableUriPermission;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
@@ -139,7 +139,7 @@ public class CaptureCtrl extends AppCompatActivity {
         }
 
         // Check if a control permission rule was set
-        mPermissions = PCAPdroid.getInstance().getCtrlPermissions();
+        mPermissions = SecureGurd.getInstance().getCtrlPermissions();
         AppDescriptor app = getCallingApp();
         if(app != null) {
             CtrlPermissions.ConsentType consent = mPermissions.getConsent(app.getPackageName());
@@ -273,7 +273,7 @@ public class CaptureCtrl extends AppCompatActivity {
                 return;
             }
 
-            PCAPdroid.getInstance().setIsDecryptingPcap(false);
+            SecureGurd.getInstance().setIsDecryptingPcap(false);
 
             if(!settings.pcap_uri.isEmpty()) {
                 persistableUriPermission.checkPermission(settings.pcap_uri, settings.pcapng_format, granted_uri -> {
@@ -352,7 +352,7 @@ public class CaptureCtrl extends AppCompatActivity {
         intent.putExtra("pkts_dropped", stats.pkts_dropped);
     }
 
-    // A request sent from a debug build of PCAPdroid to a non-debug one
+    // A request sent from a debug build of SecureGurd to a non-debug one
     private void getPeerInfo() {
         // Verify the peer app
         String package_name = getCallingPackage();

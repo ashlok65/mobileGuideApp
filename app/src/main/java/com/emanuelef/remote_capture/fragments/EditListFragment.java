@@ -48,7 +48,7 @@ import androidx.lifecycle.Lifecycle;
 
 import com.emanuelef.remote_capture.AppsResolver;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.activities.EditListActivity;
@@ -373,7 +373,7 @@ public class EditListFragment extends Fragment implements MatchList.ListChangeLi
             else
                 saveAndReload();
 
-            Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
+            Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
             blocklist.showNoticeIfGeoMissing(ctx);
 
             return true;
@@ -462,7 +462,7 @@ public class EditListFragment extends Fragment implements MatchList.ListChangeLi
 
     private String getExportName() {
         String fname = getString(mListInfo.getTitle()).toLowerCase().replaceAll(" ", "_");
-        String prefix = "PCAPdroid";
+        String prefix = "SecureGurd";
 
         if(mListInfo.getType() == ListInfo.Type.APP_ALLOWLIST) {
             AppDescriptor app = AppsResolver.resolveInstalledApp(requireContext().getPackageManager(), mListInfo.getAppPackage(), 0);
@@ -588,7 +588,7 @@ public class EditListFragment extends Fragment implements MatchList.ListChangeLi
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
 
         if (mList instanceof Blocklist) {
-            Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
+            Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
             if (blocklist.hasCountryRules())
                 blocklist.showNoticeIfGeoMissing(context);
         }

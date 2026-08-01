@@ -41,7 +41,7 @@ import androidx.lifecycle.Lifecycle;
 
 import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.adapters.BlacklistsAdapter;
@@ -65,8 +65,8 @@ public class BlacklistsFragment extends Fragment implements BlacklistsStateListe
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        mBlacklists = PCAPdroid.getInstance().getBlacklists();
-        mAdapter = new BlacklistsAdapter(view.getContext(), PCAPdroid.getInstance().getBlacklists().iter());
+        mBlacklists = SecureGurd.getInstance().getBlacklists();
+        mAdapter = new BlacklistsAdapter(view.getContext(), SecureGurd.getInstance().getBlacklists().iter());
         ListView listView = view.findViewById(R.id.listview);
         listView.setAdapter(mAdapter);
 

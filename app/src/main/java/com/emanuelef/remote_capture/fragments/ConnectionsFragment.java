@@ -64,7 +64,7 @@ import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.Cidr;
 import com.emanuelef.remote_capture.ConnectionsRegister;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.activities.AppDetailsActivity;
@@ -460,9 +460,9 @@ public class ConnectionsFragment extends Fragment implements ConnectionsListener
         boolean unblockVisible = false;
         boolean decryptVisible = false;
         boolean dontDecryptVisible = false;
-        Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
-        MatchList fwWhitelist = PCAPdroid.getInstance().getFirewallWhitelist();
-        MatchList decryptionList = PCAPdroid.getInstance().getDecryptionList();
+        Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
+        MatchList fwWhitelist = SecureGurd.getInstance().getFirewallWhitelist();
+        MatchList decryptionList = SecureGurd.getInstance().getDecryptionList();
 
         // App allowlist: only meaningful when the app is known and blocked
         boolean appBlocked = (app != null) && blocklist.matchesApp(app.getUid());
@@ -719,10 +719,10 @@ public class ConnectionsFragment extends Fragment implements ConnectionsListener
     public boolean onContextItemSelected(@NonNull MenuItem item) {
         Context ctx = requireContext();
         ConnectionDescriptor conn = mAdapter.getSelectedItem();
-        MatchList whitelist = PCAPdroid.getInstance().getMalwareWhitelist();
-        MatchList fwWhitelist = PCAPdroid.getInstance().getFirewallWhitelist();
-        MatchList decryptionList = PCAPdroid.getInstance().getDecryptionList();
-        Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
+        MatchList whitelist = SecureGurd.getInstance().getMalwareWhitelist();
+        MatchList fwWhitelist = SecureGurd.getInstance().getFirewallWhitelist();
+        MatchList decryptionList = SecureGurd.getInstance().getDecryptionList();
+        Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
         boolean firewallPurchased = Billing.newInstance(ctx).isPurchased(Billing.FIREWALL_SKU);
         boolean mask_changed = false;
         boolean whitelist_changed = false;

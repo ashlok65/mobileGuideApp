@@ -29,7 +29,7 @@ import com.emanuelef.remote_capture.CaptureService;
 import com.emanuelef.remote_capture.HTTPReassembly;
 import com.emanuelef.remote_capture.HttpLog;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 
 import java.net.InetAddress;
@@ -40,7 +40,7 @@ import java.util.LinkedList;
 import java.util.concurrent.atomic.AtomicReference;
 
 /* Holds the information about a single connection.
- * Equivalent of zdtun_conn_t from zdtun and pd_conn_t from pcapdroid.c .
+ * Equivalent of zdtun_conn_t from zdtun and pd_conn_t from SecureGurd.c .
  *
  * Connections are normally stored into the ConnectionsRegister. Concurrent access to the connection
  * fields can happen when a connection is updated and, at the same time, it is retrieved by the UI
@@ -199,7 +199,7 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
         }
         if((update.update_type & ConnectionUpdate.UPDATE_PAYLOAD) != 0) {
             // Payload for decryptable connections should be received via the MitmReceiver
-            assert(decryption_ignored || isNotDecryptable() || PCAPdroid.getInstance().isDecryptingPcap());
+            assert(decryption_ignored || isNotDecryptable() || SecureGurd.getInstance().isDecryptingPcap());
 
             synchronized (this) {
                 // Some pending updates with payload may still be received after low memory has been
@@ -319,7 +319,7 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
             return DecryptionStatus.ERROR;
         else if(isNotDecryptable())
             return DecryptionStatus.NOT_DECRYPTABLE;
-        else if(decryption_ignored || (PCAPdroid.getInstance().isDecryptingPcap() && !internal_decrypt))
+        else if(decryption_ignored || (SecureGurd.getInstance().isDecryptingPcap() && !internal_decrypt))
             return DecryptionStatus.ENCRYPTED;
         else if(isDecrypted())
             return DecryptionStatus.DECRYPTED;
@@ -371,7 +371,7 @@ public class ConnectionDescriptor implements HTTPReassembly.ReassemblyListener {
     public boolean hasWebsocketData() { return has_websocket_data; }
 
     public boolean isMitmDecrypt()      { return mitm_decrypt; }
-    public boolean isNotDecryptable()   { return !decryption_ignored && (encrypted_payload || !mitm_decrypt) && !PCAPdroid.getInstance().isDecryptingPcap(); }
+    public boolean isNotDecryptable()   { return !decryption_ignored && (encrypted_payload || !mitm_decrypt) && !SecureGurd.getInstance().isDecryptingPcap(); }
     public boolean isDecrypted()        { return !decryption_ignored && !isNotDecryptable() && (mitm_decrypt || internal_decrypt) && (getNumPayloadChunks() > 0); }
     public boolean isCleartext()        { return !encrypted_payload && !encrypted_l7; }
 

@@ -51,7 +51,7 @@ import androidx.preference.SwitchPreference;
 
 import com.emanuelef.remote_capture.Billing;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.MitmAddon;
 import com.emanuelef.remote_capture.VpnReconnectService;
@@ -285,7 +285,7 @@ public class SettingsActivity extends BaseActivity implements PreferenceFragment
         }
 
         private void dumpExtensionsHideShow(boolean pcapngEnabled) {
-            // the PCAPdroid extensions are implicitly enabled with the pcapng format
+            // the SecureGurd extensions are implicitly enabled with the pcapng format
             mDumpExtensions.setVisible(!pcapngEnabled);
         }
 

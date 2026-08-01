@@ -51,7 +51,7 @@ public class Billing {
     private static final String PEER_SKU_KEY = "peer_skus";
 
     // SKUs
-    public static final String SUPPORTER_SKU = "pcapdroid_supporter";
+    public static final String SUPPORTER_SKU = "SecureGurd_supporter";
     public static final String UNLOCK_TOKEN_SKU = "unlock_code";
     public static final String MALWARE_DETECTION_SKU = "malware_detection";
     public static final String FIREWALL_SKU = "no_root_firewall";

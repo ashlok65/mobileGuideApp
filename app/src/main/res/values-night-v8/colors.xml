@@ -6,8 +6,8 @@
     <color name="colorPrimary">#1976D2</color>
     <color name="colorPrimaryDark">#0D47A1</color>
     <color name="colorActionBar">#121212</color>
-    <color name="colorAccent">#64B5F6</color>
-    <color name="colorAccentLight">#1E88E5</color>
+    <color name="colorAccent">#FFCA28</color>
+    <color name="colorAccentLight">#FFB300</color>
     <color name="colorBackgroundGray">#1CFFFFFF</color>
     <color name="navViewBackground">#FF202020</color>
     <color name="backgroundColor">@color/background_material_dark</color>

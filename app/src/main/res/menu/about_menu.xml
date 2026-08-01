@@ -11,7 +11,7 @@
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/on_boarding"
-        android:title="@string/welcome_to_pcapdroid"
+        android:title="@string/welcome_to_SecureGurd"
         android:orderInCategory="10"
         app:showAsAction="never" />
     <item

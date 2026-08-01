@@ -126,7 +126,7 @@ public class AppDescriptor implements Comparable<AppDescriptor>, Serializable {
 
             if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) && CaptureService.isCapturingAsRoot()) {
                 // Contrary to "loadIcon", this returns the correct icon for main-profile apps
-                // when PCAPdroid is running into a work profile with root. For work-profile apps,
+                // when SecureGurd is running into a work profile with root. For work-profile apps,
                 // the badge is added below via getUserHandleForUid
                 icon = appInfo.loadUnbadgedIcon(pm);
 

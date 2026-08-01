@@ -38,7 +38,7 @@ public class ActionReceiver extends BroadcastReceiver {
 
         if((unblock_app != null) && !unblock_app.isEmpty()) {
             Log.d(TAG, "unblock_app: " + unblock_app);
-            Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
+            Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
             blocklist.removeApp(unblock_app);
             blocklist.saveAndReload();
 

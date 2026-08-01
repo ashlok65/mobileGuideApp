@@ -17,13 +17,13 @@
  * Copyright 2022 - Emanuele Faranda
  */
 
-package com.pcapdroid.mitm;
+package com.SecureGurd.mitm;
 
 import java.io.Serializable;
 
 /* API to integrate MitmAddon */
 public class MitmAPI {
-    public static final String PACKAGE_NAME = "com.pcapdroid.mitm";
+    public static final String PACKAGE_NAME = "com.SecureGurd.mitm";
 
     public static final String MITM_SERVICE = PACKAGE_NAME + ".MitmService";
     public static final int MSG_ERROR = -1;

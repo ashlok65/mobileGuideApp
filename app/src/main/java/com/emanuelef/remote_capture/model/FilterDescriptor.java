@@ -24,7 +24,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 
 import com.emanuelef.remote_capture.CaptureService;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.model.ConnectionDescriptor.Status;
 import com.emanuelef.remote_capture.model.ConnectionDescriptor.DecryptionStatus;
@@ -59,11 +59,11 @@ public class FilterDescriptor implements Serializable {
                 || onlyCleartext
                 || (uid != -2)
                 || (minSize > 0)
-                || (!showMasked && !PCAPdroid.getInstance().getVisualizationMask().isEmpty());
+                || (!showMasked && !SecureGurd.getInstance().getVisualizationMask().isEmpty());
     }
 
     public boolean matches(ConnectionDescriptor conn) {
-        return (showMasked || !PCAPdroid.getInstance().getVisualizationMask().matches(conn))
+        return (showMasked || !SecureGurd.getInstance().getVisualizationMask().matches(conn))
                 && (!onlyBlacklisted || conn.isBlacklisted())
                 && (!onlyCleartext || conn.isCleartext())
                 && ((status == Status.STATUS_INVALID) || (conn.getStatus().equals(status)))

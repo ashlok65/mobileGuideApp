@@ -33,7 +33,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.preference.PreferenceManager;
 
-// If an app asks to dump to a PCAP file, ensure that PCAPdroid has such a permission.
+// If an app asks to dump to a PCAP file, ensure that SecureGurd has such a permission.
 // When dumping to the external storage, the first time it's necessary to get a persistable
 // permission, which requires the user to manually select the output file from the UI.
 public class PersistableUriPermission {
@@ -128,7 +128,7 @@ public class PersistableUriPermission {
             boolean persistable = (result.getData().getFlags() & Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION) != 0;
 
             /* Request a persistent permission to write this URI without invoking the system picker.
-             * This is needed to write to the URI when invoking PCAPdroid from other apps via Intents
+             * This is needed to write to the URI when invoking SecureGurd from other apps via Intents
              * or when starting the capture at boot. */
             if(persistable) {
                 try {

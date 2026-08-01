@@ -81,7 +81,7 @@ import com.emanuelef.remote_capture.pcap_dump.HTTPServer;
 import com.emanuelef.remote_capture.interfaces.PcapDumper;
 import com.emanuelef.remote_capture.pcap_dump.TCPDumper;
 import com.emanuelef.remote_capture.pcap_dump.UDPDumper;
-import com.pcapdroid.mitm.MitmAPI;
+import com.SecureGurd.mitm.MitmAPI;
 
 import java.io.File;
 import java.io.IOException;
@@ -103,7 +103,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class CaptureService extends VpnService implements Runnable {
     private static final String TAG = "CaptureService";
-    private static final String VpnSessionName = "PCAPdroid VPN";
+    private static final String VpnSessionName = "SecureGurd VPN";
     private static final String NOTIFY_CHAN_VPNSERVICE = "VPNService";
     private static final String NOTIFY_CHAN_MALWARE_DETECTION = "Malware detection";
     private static final String NOTIFY_CHAN_OTHER = "Other";
@@ -276,7 +276,7 @@ public class CaptureService extends VpnService implements Runnable {
         Log.d(CaptureService.TAG, "onStartCommand");
 
         // NOTE: a null intent may be delivered due to START_STICKY
-        // It can be simulated by starting the capture, putting PCAPdroid in the background and then running:
+        // It can be simulated by starting the capture, putting SecureGurd in the background and then running:
         //  adb shell ps | grep remote_capture | awk '{print $2}' | xargs adb shell run-as com.emanuelef.remote_capture.debug kill
         CaptureSettings settings = ((intent == null) ? null : Utils.getSerializableExtra(intent, "settings", CaptureSettings.class));
         if(settings == null) {
@@ -292,7 +292,7 @@ public class CaptureService extends VpnService implements Runnable {
             mIsAlwaysOnVPN = false;
 
             if(!settings.decryption_rules_json.isBlank()) {
-                PCAPdroid.getInstance()
+                SecureGurd.getInstance()
                     .getDecryptionList()
                     .fromJson(settings.decryption_rules_json);
             }
@@ -440,7 +440,7 @@ public class CaptureService extends VpnService implements Runnable {
         }
 
         if(mSettings.tls_decryption && !mSettings.root_capture && !mSettings.readFromPcap())
-            mDecryptionList = PCAPdroid.getInstance().getDecryptionList();
+            mDecryptionList = SecureGurd.getInstance().getDecryptionList();
         else
             mDecryptionList = null;
 
@@ -552,14 +552,14 @@ public class CaptureService extends VpnService implements Runnable {
             }
         }
 
-        mMalwareWhitelist = PCAPdroid.getInstance().getMalwareWhitelist();
-        mBlacklists = PCAPdroid.getInstance().getBlacklists();
+        mMalwareWhitelist = SecureGurd.getInstance().getMalwareWhitelist();
+        mBlacklists = SecureGurd.getInstance().getBlacklists();
         if(mMalwareDetectionEnabled && !mBlacklists.needsUpdate(true))
             reloadBlacklists();
         checkBlacklistsUpdates(true);
 
-        mBlocklist = PCAPdroid.getInstance().getBlocklist();
-        mFirewallWhitelist = PCAPdroid.getInstance().getFirewallWhitelist();
+        mBlocklist = SecureGurd.getInstance().getBlocklist();
+        mFirewallWhitelist = SecureGurd.getInstance().getFirewallWhitelist();
 
         mNumUpdatesInProgress.set(0);
         mConnUpdateThread = new Thread(this::connUpdateWork, "UpdateListener");
@@ -866,8 +866,8 @@ public class CaptureService extends VpnService implements Runnable {
                  *  1. Off
                  *  2. Automatic (default): also called "opportunistic", only use it if not blocked
                  *  3. Strict: private DNS is enforced, Internet unavailable if blocked. User must set a specific DNS server.
-                 * When in opportunistic mode, PCAPdroid will block private DNS connections to force the use of plain-text
-                 * DNS queries, which can be extracted by PCAPdroid. */
+                 * When in opportunistic mode, SecureGurd will block private DNS connections to force the use of plain-text
+                 * DNS queries, which can be extracted by SecureGurd. */
                 if (mBlockPrivateDns != opportunistic_mode) {
                     mBlockPrivateDns = opportunistic_mode;
                     setPrivateDnsBlocked(mBlockPrivateDns);

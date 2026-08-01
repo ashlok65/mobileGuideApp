@@ -36,7 +36,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.view.MenuProvider;
 import androidx.preference.PreferenceManager;
 
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.activities.BaseActivity;
@@ -71,7 +71,7 @@ public class EditCtrlPermissions extends BaseActivity implements MenuProvider {
         mEmptyText.setText(R.string.no_permissions_set_info);
         mListView = findViewById(R.id.listview);
 
-        mPermissions = PCAPdroid.getInstance().getCtrlPermissions();
+        mPermissions = SecureGurd.getInstance().getCtrlPermissions();
         mAdapter = new CtrlPermissionsAdapter(this, mPermissions);
         mListView.setAdapter(mAdapter);
         mListView.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);

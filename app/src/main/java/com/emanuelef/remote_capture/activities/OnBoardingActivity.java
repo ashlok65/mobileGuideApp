@@ -139,7 +139,7 @@ public class OnBoardingActivity extends AppIntro {
         if(intent != null)
             backEnabled = intent.getBooleanExtra(ENABLE_BACK_BUTTON, false);
 
-        addSlide(OnBoardingFragment.createInstance(getString(R.string.welcome_to_pcapdroid),
+        addSlide(OnBoardingFragment.createInstance(getString(R.string.welcome_to_SecureGurd),
                 getText(R.string.app_intro_welcome_msg),
                 R.drawable.ic_logo, R.color.colorAccent, true));
 
@@ -168,7 +168,7 @@ public class OnBoardingActivity extends AppIntro {
         addSlide(OnBoardingFragment.createInstance(getString(R.string.traffic_dump),
                 Utils.getText(this, R.string.app_intro_traffic_dump,
                         MainActivity.DOCS_URL + "/dump_modes",
-                        MainActivity.DOCS_URL + "/advanced_features#45-pcapdroid-extensions"),
+                        MainActivity.DOCS_URL + "/advanced_features#45-SecureGurd-extensions"),
                 R.drawable.dump_modes, 0, false));
 
         addSlide(OnBoardingFragment.createInstance(getString(R.string.country_and_asn),

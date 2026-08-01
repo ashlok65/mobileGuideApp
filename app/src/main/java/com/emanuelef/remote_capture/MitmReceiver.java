@@ -37,7 +37,7 @@ import com.emanuelef.remote_capture.model.ConnectionDescriptor;
 import com.emanuelef.remote_capture.model.PayloadChunk;
 import com.emanuelef.remote_capture.model.PayloadChunk.ChunkType;
 import com.emanuelef.remote_capture.model.Prefs;
-import com.pcapdroid.mitm.MitmAPI;
+import com.SecureGurd.mitm.MitmAPI;
 
 import org.jetbrains.annotations.Nullable;
 

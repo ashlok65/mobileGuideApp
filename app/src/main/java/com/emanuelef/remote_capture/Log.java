@@ -24,7 +24,7 @@ import androidx.annotation.Nullable;
 
 public class Log {
     public static final int LOG_LEVEL_INFO = 4;
-    public static final String DEFAULT_LOGGER_PATH = "pcapdroid.log";
+    public static final String DEFAULT_LOGGER_PATH = "SecureGurd.log";
     public static final String ROOT_LOGGER_PATH = "pcapd.log";
     public static final String MITM_LOGGER_PATH = "mitmaddon.log";
     public static int DEFAULT_LOGGER;
@@ -36,7 +36,7 @@ public class Log {
     }
 
     public static void writeLog(int logger, int level, @Nullable String tag, @NonNull String message) {
-        if(!PCAPdroid.isUnderTest())
+        if(!SecureGurd.isUnderTest())
             CaptureService.writeLog(logger, level, ((tag != null) ? ("[" + tag + "] ") : "") + message);
     }
 

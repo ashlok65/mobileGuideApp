@@ -39,7 +39,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.emanuelef.remote_capture.AppIconLoader;
 import com.emanuelef.remote_capture.Log;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.interfaces.ConnectionsListener;
 import com.emanuelef.remote_capture.model.AppDescriptor;
 import com.emanuelef.remote_capture.CaptureService;
@@ -174,7 +174,7 @@ public class ConnectionsAdapter extends RecyclerView.Adapter<ConnectionsAdapter.
             blockedInd.setVisibility(conn.is_blocked ? View.VISIBLE : View.GONE);
             redirectedInd.setVisibility((conn.isPortMappingApplied() && !conn.is_blocked) ? View.VISIBLE : View.GONE);
 
-            if(CaptureService.isDecryptingTLS() || PCAPdroid.getInstance().isDecryptingPcap()) {
+            if(CaptureService.isDecryptingTLS() || SecureGurd.getInstance().isDecryptingPcap()) {
                 decryptionInd.setVisibility(View.VISIBLE);
                 Utils.setDecryptionIcon(decryptionInd, conn);
             } else
@@ -192,7 +192,7 @@ public class ConnectionsAdapter extends RecyclerView.Adapter<ConnectionsAdapter.
         mUnfilteredItemsCount = 0;
         mNumRemovedItems = 0;
         mIdToFilteredPos = new SparseIntArray();
-        mMask = PCAPdroid.getInstance().getVisualizationMask();
+        mMask = SecureGurd.getInstance().getVisualizationMask();
         mSearch = null;
         TypedArray a = context.obtainStyledAttributes(new int[]{android.R.attr.colorControlHighlight});
         mSelectedColor = a.getColor(0, 0x40808080);

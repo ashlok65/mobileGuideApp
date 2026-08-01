@@ -81,7 +81,7 @@ public class CaptureSettings implements Serializable {
         auto_block_private_dns = Prefs.isPrivateDnsBlockingEnabled(prefs);
         mitmproxy_opts = Prefs.getMitmproxyOpts(prefs);
         pcapng_format = Prefs.isPcapngEnabled(ctx, prefs);
-        dump_extensions = pcapng_format || Prefs.isPcapdroidMetadataEnabled(prefs);
+        dump_extensions = pcapng_format || Prefs.isSecureGurdMetadataEnabled(prefs);
         api_capture = false;
     }
 
@@ -113,7 +113,7 @@ public class CaptureSettings implements Serializable {
         mitmproxy_opts = getString(intent, Prefs.PREF_MITMPROXY_OPTS, "");
         pcapng_format = getBool(intent, Prefs.PREF_PCAPNG_ENABLED, false);
         dump_extensions = getBool(intent, Prefs.PREF_DUMP_EXTENSIONS, false)
-                || getBool(intent, "pcapdroid_trailer", false) /* deprecated */;
+                || getBool(intent, "SecureGurd_trailer", false) /* deprecated */;
         sslkeylog_name = getString(intent, "sslkeylog_name", "");
         decryption_rules_json = getDecryptionRulesFromIntent(intent);
         api_capture = true;

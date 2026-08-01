@@ -42,7 +42,7 @@ import com.emanuelef.remote_capture.R;
 import com.emanuelef.remote_capture.Utils;
 import com.emanuelef.remote_capture.interfaces.MitmListener;
 import com.emanuelef.remote_capture.MitmAddon;
-import com.pcapdroid.mitm.MitmAPI;
+import com.SecureGurd.mitm.MitmAPI;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -142,7 +142,7 @@ public class InstallCertificate extends StepFragment implements MitmListener {
     }
 
     private void exportCaCertificate() {
-        String fname = "PCAPdroid_CA.crt";
+        String fname = "SecureGurd_CA.crt";
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("application/x-x509-ca-cert");
@@ -154,7 +154,7 @@ public class InstallCertificate extends StepFragment implements MitmListener {
 
     private void installCaCertificate() {
         Intent intent = KeyChain.createInstallIntent();
-        intent.putExtra(KeyChain.EXTRA_NAME, "PCAPdroid CA");
+        intent.putExtra(KeyChain.EXTRA_NAME, "SecureGurd CA");
         intent.putExtra(KeyChain.EXTRA_CERTIFICATE, mCaPem.getBytes(StandardCharsets.UTF_8));
 
         try {
