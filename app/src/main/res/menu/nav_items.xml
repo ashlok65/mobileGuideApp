@@ -22,14 +22,4 @@
             android:title="@string/app_log"
             android:icon="@drawable/ic_text_snippet" />
     </group>
-    <group android:id="@+id/group_social">
-        <item
-            android:id="@+id/action_open_user_guide"
-            android:title="@string/user_guide"
-            android:icon="@drawable/ic_book" />
-        <item
-            android:id="@+id/action_donate"
-            android:title="@string/donate"
-            android:icon="@drawable/ic_money" />
-    </group>
 </menu>

@@ -67,7 +67,7 @@ import com.emanuelef.remote_capture.CaptureHelper;
 import com.emanuelef.remote_capture.ConnectionsRegister;
 import com.emanuelef.remote_capture.Log;
 import com.emanuelef.remote_capture.MitmReceiver;
-import com.emanuelef.remote_capture.PCAPdroid;
+import com.emanuelef.remote_capture.SecureGurd;
 import com.emanuelef.remote_capture.VpnReconnectService;
 import com.emanuelef.remote_capture.activities.prefs.SettingsActivity;
 import com.emanuelef.remote_capture.fragments.DataViewContainerFragment;
@@ -129,11 +129,11 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     private static final int POS_CONNECTIONS = 1;
     private static final int TOTAL_COUNT = 2;
 
-    public static final String TELEGRAM_GROUP_NAME = "PCAPdroid";
-    public static final String GITHUB_PROJECT_URL = "https://github.com/emanuele-f/PCAPdroid";
-    public static final String DOCS_URL = "https://emanuele-f.github.io/PCAPdroid";
+    public static final String TELEGRAM_GROUP_NAME = "SecureGurd";
+    public static final String GITHUB_PROJECT_URL = "https://github.com/emanuele-f/SecureGurd";
+    public static final String DOCS_URL = "https://emanuele-f.github.io/SecureGurd";
     public static final String PRIVACY_POLICY_URL = DOCS_URL + "/privacy";
-    public static final String DONATE_URL = "https://emanuele-f.github.io/PCAPdroid/donate";
+    public static final String DONATE_URL = "https://emanuele-f.github.io/SecureGurd/donate";
     public static final String TLS_DECRYPTION_DOCS_URL = DOCS_URL + "/tls_decryption";
     public static final String PAID_FEATURES_URL = DOCS_URL + "/paid_features";
     public static final String FIREWALL_DOCS_URL = PAID_FEATURES_URL + "#51-firewall";
@@ -158,7 +158,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.main_activity);
-        setTitle("PCAPdroid");
+        setTitle("SecureGurd");
         mPrefs = PreferenceManager.getDefaultSharedPreferences(this);
 
         int appver = Prefs.getAppVersion(mPrefs);
@@ -229,7 +229,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
 
                     // reset the decryption list after API capture in case it was set
                     if(!settings.decryption_rules_json.isBlank())
-                        PCAPdroid.getInstance().getDecryptionList().reload();
+                        SecureGurd.getInstance().getDecryptionList().reload();
                 } else {
                     if ((Prefs.getDumpMode(mPrefs) == Prefs.DumpMode.PCAP_FILE)) {
                         showPcapActionDialog();
@@ -612,12 +612,6 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         } else if(id == R.id.open_log) {
             Intent intent = new Intent(MainActivity.this, LogviewActivity.class);
             startActivity(intent);
-        } else if (id == R.id.action_donate) {
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(DONATE_URL));
-            Utils.startActivity(this, browserIntent);
-        } else if (id == R.id.action_open_user_guide) {
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(DOCS_URL));
-            Utils.startActivity(this, browserIntent);
         } else if (id == R.id.action_stats) {
             if(mState == AppState.running) {
                 Intent intent = new Intent(MainActivity.this, StatsActivity.class);
@@ -668,7 +662,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         }
 
         if (mIab.isFirewallVisible()) {
-            Blocklist blocklist = PCAPdroid.getInstance().getBlocklist();
+            Blocklist blocklist = SecureGurd.getInstance().getBlocklist();
             if (blocklist.hasCountryRules())
                 blocklist.showNoticeIfGeoMissing(this);
         }
@@ -688,7 +682,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     }
 
     private void checkDecryptionRulesNotice() {
-        if(!mDecEmptyRulesNoticeShown && PCAPdroid.getInstance().getDecryptionList().isEmpty()) {
+        if(!mDecEmptyRulesNoticeShown && SecureGurd.getInstance().getDecryptionList().isEmpty()) {
             new AlertDialog.Builder(this)
                     .setMessage(R.string.tls_decryption_no_rules_notice)
                     .setPositiveButton(R.string.yes, (d, whichButton) -> {
@@ -724,7 +718,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
                     && !mExtensionsNoticeShown
             ) {
                 new AlertDialog.Builder(this)
-                        .setMessage(getString(R.string.pcapdroid_trailer_notice,
+                        .setMessage(getString(R.string.SecureGurd_trailer_notice,
                                 getString(R.string.unknown_app), getString(R.string.dump_extensions)))
                         .setPositiveButton(R.string.ok, (d, whichButton) -> mExtensionsNoticeShown = true)
                         .show();
@@ -805,7 +799,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         if (!is_active) {
             appStateReady();
 
-            // PCAPdroid could have been closed unexpectedly (e.g. due to low memory), try to export
+            // SecureGurd could have been closed unexpectedly (e.g. due to low memory), try to export
             // the keylog file if exists
             mKeylogFile = MitmReceiver.getKeylogFilePath(MainActivity.this);
             if(mKeylogFile.exists())
@@ -824,16 +818,16 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
 
         // Clear loaded basename if this is a new capture (not from loaded file)
         if (input_pcap_path == null)
-            PCAPdroid.getInstance().setLoadedPcapBasename(null);
+            SecureGurd.getInstance().setLoadedPcapBasename(null);
 
-        PCAPdroid.getInstance().setIsDecryptingPcap(mDecryptPcap);
+        SecureGurd.getInstance().setIsDecryptingPcap(mDecryptPcap);
         mDecryptPcap = false;
 
         CaptureSettings settings = new CaptureSettings(this, mPrefs);
         settings.input_pcap_path = input_pcap_path;
 
         // to properly show decrypted PCAP files, full payload must be enabled
-        if (PCAPdroid.getInstance().isDecryptingPcap())
+        if (SecureGurd.getInstance().isDecryptingPcap())
             settings.full_payload = true;
 
         mCapHelper.startCapture(settings);
@@ -963,7 +957,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         dialog.show();
     }
 
-    // Auto-exports the in-cache SSL keylog as a sibling .keylog file in Downloads/PCAPdroid/,
+    // Auto-exports the in-cache SSL keylog as a sibling .keylog file in Downloads/SecureGurd/,
     // matching the basename of the just-saved pcap. The cached keylog is then removed.
     private void exportSiblingKeylogFile(String pcapName) {
         int dotIndex = pcapName.lastIndexOf('.');
@@ -972,7 +966,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         discardKeylogFile();
     }
 
-    // Copy the cached SSL keylog into Downloads/PCAPdroid/<name>. Shows export_failed on
+    // Copy the cached SSL keylog into Downloads/SecureGurd/<name>. Shows export_failed on
     // I/O error
     private boolean writeKeylogToDownloads(String name) {
         if (mKeylogFile == null)
@@ -1096,9 +1090,9 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
             String name = stat.name;
             int dotIndex = name.lastIndexOf('.');
             String basename = (dotIndex > 0) ? name.substring(0, dotIndex) : name;
-            PCAPdroid.getInstance().setLoadedPcapBasename(basename);
+            SecureGurd.getInstance().setLoadedPcapBasename(basename);
         } else {
-            PCAPdroid.getInstance().setLoadedPcapBasename(null);
+            SecureGurd.getInstance().setLoadedPcapBasename(null);
         }
 
         mPcapExecutor = Executors.newSingleThreadExecutor();
@@ -1171,7 +1165,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         //noinspection ResultOfMethodCallIgnored
         getKeylogPath().delete();
 
-        boolean canDecrypt = PCAPdroid.getInstance().isUsharkAvailable();
+        boolean canDecrypt = SecureGurd.getInstance().isUsharkAvailable();
 
         if (isPcapng && canDecrypt) {
             mPcapExecutor.execute(() -> {
