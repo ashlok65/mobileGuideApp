@@ -65,6 +65,8 @@ import com.emanuelef.remote_capture.interfaces.AppStateListener;
 import com.emanuelef.remote_capture.model.CaptureList;
 import com.emanuelef.remote_capture.model.Prefs;
 import com.emanuelef.remote_capture.model.CaptureStats;
+import com.emanuelef.remote_capture.activities.EditListActivity;
+import com.emanuelef.remote_capture.model.ListInfo;
 import com.emanuelef.remote_capture.views.PrefSpinner;
 
 import java.util.ArrayList;
@@ -164,6 +166,12 @@ public class StatusFragment extends Fragment implements AppStateListener, MenuPr
         filterTitle.setText(R.string.target_apps);
 
         filterRow.setOnClickListener((v) -> openAppFilterSelector());
+
+        view.findViewById(R.id.tls_decryption_card).setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), EditListActivity.class);
+            intent.putExtra(EditListActivity.LIST_TYPE_EXTRA, ListInfo.Type.DECRYPTION_LIST);
+            startActivity(intent);
+        });
 
         mAppFilterSwitch.setOnClickListener((buttonView) -> onAppFilterSwitchClicked());
 

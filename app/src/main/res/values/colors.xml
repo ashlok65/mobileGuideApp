@@ -3,11 +3,11 @@
     <color name="colorTab">#1976D2</color>
     <color name="colorTabText">@android:color/tertiary_text_light</color>
     <color name="colorTabTextSelected">@android:color/secondary_text_light</color>
-    <color name="colorPrimary">#2196F3</color>
-    <color name="colorPrimaryDark">#1565C0</color>
-    <color name="colorActionBar">#2196F3</color>
-    <color name="colorAccent">#FFC107</color>
-    <color name="colorAccentLight">#FFE082</color>
+    <color name="colorPrimary">#4F46E5</color>
+    <color name="colorPrimaryDark">#312E81</color>
+    <color name="colorActionBar">#4F46E5</color>
+    <color name="colorAccent">#10B981</color>
+    <color name="colorAccentLight">#34D399</color>
     <color name="colorBackgroundGray">#2C000000</color>
     <color name="navViewBackground">@color/design_default_color_surface</color>
     <color name="backgroundColor">@color/background_material_light</color>

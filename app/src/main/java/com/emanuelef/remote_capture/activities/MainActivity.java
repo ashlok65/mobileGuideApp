@@ -102,15 +102,14 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class MainActivity extends BaseActivity implements NavigationView.OnNavigationItemSelectedListener {
+public class MainActivity extends BaseActivity {
     private Billing mIab;
     private ViewPager2 mPager;
     private AppState mState;
     private AppStateListener mListener;
     private File mKeylogFile;
-    private DrawerLayout mDrawer;
     private SharedPreferences mPrefs;
-    private NavigationView mNavView;
+    private com.google.android.material.bottomnavigation.BottomNavigationView mBottomNav;
     private CaptureHelper mCapHelper;
     private AlertDialog mPcapLoadDialog;
     private ExecutorService mPcapExecutor;
@@ -261,7 +260,8 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     @Override
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        setupNavigationDrawer();
+        setupToolbar();
+        setupBottomNavigation();
     }
 
     @Override
@@ -277,81 +277,68 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     @Override
     protected void onResume() {
         super.onResume();
-
-        if(mNavView != null) {
-            Menu navMenu = mNavView.getMenu();
-            navMenu.findItem(R.id.tls_decryption).setVisible(Prefs.getTlsDecryptionEnabled(mPrefs) && !Prefs.isRootCaptureEnabled(mPrefs));
-        }
-
-        checkPaidDrawerEntries();
     }
 
-    private void setupNavigationDrawer() {
+    private void setupToolbar() {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+    }
 
-        mDrawer = findViewById(R.id.drawer_layout);
-        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, mDrawer, toolbar, R.string.open_nav_drawer, R.string.close_nav_drawer);
-        mDrawer.addDrawerListener(toggle);
-        toggle.syncState();
-
-        // (Re-)added on each drawer-open so it lands at the top of the dispatcher stack — without
-        // this, fragment-level callbacks registered later in onViewCreated would intercept back
-        // before the drawer can close.
-        OnBackPressedCallback drawerCloseCallback = new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                mDrawer.closeDrawer(GravityCompat.START, true);
+    private void setupBottomNavigation() {
+        mBottomNav = findViewById(R.id.bottom_nav);
+        mBottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                mPager.setCurrentItem(POS_STATUS);
+                return true;
+            } else if (id == R.id.nav_connections) {
+                mPager.setCurrentItem(POS_CONNECTIONS);
+                return true;
+            } else if (id == R.id.nav_more) {
+                android.widget.PopupMenu popup = new android.widget.PopupMenu(MainActivity.this, findViewById(R.id.nav_more));
+                popup.getMenuInflater().inflate(R.menu.nav_items, popup.getMenu());
+                popup.getMenu().findItem(R.id.malware_detection).setVisible(Prefs.isMalwareDetectionEnabled(MainActivity.this, mPrefs));
+                popup.getMenu().findItem(R.id.firewall).setVisible(mIab.isFirewallVisible());
+                popup.getMenu().findItem(R.id.tls_decryption).setVisible(Prefs.getTlsDecryptionEnabled(mPrefs) && !Prefs.isRootCaptureEnabled(mPrefs));
+                popup.setOnMenuItemClickListener(menuItem -> {
+                    onNavigationItemSelected(menuItem);
+                    return true;
+                });
+                popup.show();
+                return false;
             }
-        };
-        mDrawer.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
-            @Override
-            public void onDrawerOpened(@NonNull View drawerView) {
-                getOnBackPressedDispatcher().addCallback(MainActivity.this, drawerCloseCallback);
-            }
+            return false;
+        });
 
+        mPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
-            public void onDrawerClosed(@NonNull View drawerView) {
-                drawerCloseCallback.remove();
+            public void onPageSelected(int position) {
+                if (position == POS_STATUS) mBottomNav.setSelectedItemId(R.id.nav_home);
+                else if (position == POS_CONNECTIONS) mBottomNav.setSelectedItemId(R.id.nav_connections);
             }
         });
 
-        // SimpleDrawerListener does not fire for state restored on rotation
-        mDrawer.post(() -> {
-            if (mDrawer.isDrawerOpen(GravityCompat.START))
-                getOnBackPressedDispatcher().addCallback(this, drawerCloseCallback);
+        com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton fab = findViewById(R.id.fab_start_stop);
+        fab.setOnClickListener(v -> {
+            if (mState == AppState.running) stopCapture();
+            else startCapture();
         });
+        updateFabState();
+    }
 
-        ViewCompat.setOnApplyWindowInsetsListener(mDrawer, (v, windowInsets) -> {
-            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() |
-                    WindowInsetsCompat.Type.displayCutout());
-
-            // layout hamburger menu and drawer when in horizontal orientation
-            ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
-            mlp.leftMargin = insets.left;
-            mlp.rightMargin = insets.right;
-
-            // only pass down the vertical insets
-            return windowInsets.inset(insets.left, 0, insets.right, 0);
-        });
-
-        mNavView = findViewById(R.id.nav_view);
-        mNavView.setNavigationItemSelectedListener(this);
-        View header = mNavView.getHeaderView(0);
-
-        TextView appVer = header.findViewById(R.id.app_version);
-        String verStr = Utils.getAppVersion(this);
-        appVer.setText(verStr);
-        appVer.setOnClickListener((ev) -> {
-            // e.g. it can be "1.5.2" or "1.5.2-2f2d3c8"
-            String ref = verStr;
-            int sep = ref.indexOf('-');
-            if(sep != -1)
-                ref = ref.substring(sep + 1);
-
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_PROJECT_URL + "/tree/" + ref));
-            Utils.startActivity(this, browserIntent);
-        });
+    private void updateFabState() {
+        com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton fab = findViewById(R.id.fab_start_stop);
+        if (fab != null) {
+            if (mState == AppState.running) {
+                fab.setText(R.string.stop_button);
+                fab.setIconResource(R.drawable.ic_media_stop);
+                fab.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.statusError, getTheme())));
+            } else {
+                fab.setText(R.string.start_button);
+                fab.setIconResource(R.drawable.ic_play_arrow);
+                fab.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.colorAccent, getTheme())));
+            }
+        }
     }
 
     private void showWhatsNew() {
@@ -371,11 +358,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
 
     // keep this in a separate function, used by play billing code
     private void checkPaidDrawerEntries() {
-        if(mNavView == null)
-            return;
-        Menu navMenu = mNavView.getMenu();
-        navMenu.findItem(R.id.malware_detection).setVisible(Prefs.isMalwareDetectionEnabled(this, mPrefs));
-        navMenu.findItem(R.id.firewall).setVisible(mIab.isFirewallVisible());
+        // Managed dynamically
     }
 
     private void checkPermissions() {
@@ -517,23 +500,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     private void setupTabs() {
         final MainStateAdapter stateAdapter = new MainStateAdapter(this);
         mPager.setAdapter(stateAdapter);
-
-        new TabLayoutMediator(findViewById(R.id.tablayout), mPager, (tab, position) ->
-                tab.setText(getString(stateAdapter.getPageTitle(position)))
-        ).attach();
-
-        View switchButton = findViewById(R.id.tab_switch_button);
-        if (switchButton != null) {
-            switchButton.setOnClickListener(v -> {
-                if (mPager.getCurrentItem() != POS_CONNECTIONS) {
-                    // Switch to Connections tab first, then toggle after fragment is created
-                    mPager.setCurrentItem(POS_CONNECTIONS);
-                    mPager.post(this::toggleDataView);
-                } else {
-                    toggleDataView();
-                }
-            });
-        }
+        mPager.setOffscreenPageLimit(2);
     }
 
     private void toggleDataView() {
@@ -556,25 +523,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
         // focus the tab content
         if(keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
             View view = getCurrentFocus();
-
-            Log.d(TAG, "onKeyDown focus " + view.getClass().getName());
-
-            if(view instanceof TabLayout.TabView) {
-                int pos = mPager.getCurrentItem();
-                View focusOverride = null;
-
-                Log.d(TAG, "TabLayout.TabView focus pos " + pos);
-
-                if(pos == POS_STATUS)
-                    focusOverride = findViewById(R.id.main_screen);
-                else if(pos == POS_CONNECTIONS)
-                    focusOverride = findViewById(R.id.connections_view);
-
-                if(focusOverride != null) {
-                    focusOverride.requestFocus();
-                    return true;
-                }
-            }
+            Log.d(TAG, "onKeyDown focus " + (view != null ? view.getClass().getName() : "null"));
         } else if(keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
             // Clicking "right" from the connections view goes to the fab down item
             if(mPager.getCurrentItem() == POS_CONNECTIONS) {
@@ -632,6 +581,7 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
             mListener.appStateChanged(mState);
 
         refreshOpenPcapItem();
+        updateFabState();
     }
 
     public void appStateReady() {
@@ -674,11 +624,6 @@ public class MainActivity extends BaseActivity implements NavigationView.OnNavig
     }
 
     private void updateTabSwitchButton() {
-        View switchButton = findViewById(R.id.tab_switch_button);
-        if (switchButton != null) {
-            boolean httpLogAvailable = (CaptureService.getHttpLog() != null);
-            switchButton.setVisibility(httpLogAvailable ? android.view.View.VISIBLE : android.view.View.GONE);
-        }
     }
 
     private void checkDecryptionRulesNotice() {
