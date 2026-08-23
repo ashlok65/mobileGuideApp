@@ -356,6 +356,9 @@ static void update_conn_status(zdtun_t *zdt, const zdtun_pkt_t *pkt, uint8_t fro
 /* ******************************************************* */
 
 static bool matches_decryption_whitelist(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn_t *data) {
+    if (pd->tls_decryption.enabled)
+        return true;
+
     zdtun_ip_t dst_ip = tuple->dst_ip;
 
     if(!pd->tls_decryption.list)
@@ -374,7 +377,10 @@ static bool should_proxify(pcapdroid_t *pd, const zdtun_5tuple_t *tuple, pd_conn
     if(!pd->socks5.enabled)
         return false;
 
-    if (pd->tls_decryption.list) {
+    if (pd->tls_decryption.enabled) {
+        // Global TLS Decryption: proxify all TCP connections.
+        return (tuple->ipproto == IPPROTO_TCP);
+    } else if (pd->tls_decryption.list) {
         // TLS decryption
         if(!matches_decryption_whitelist(pd, tuple, data)) {
             data->decryption_ignored = true;
